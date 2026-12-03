@@ -1,0 +1,12 @@
+# Bootstrap pins for the NRIC-Net project-local Linux environment.
+# Keep Conda-owned packaging tools unchanged so conda-pack can archive them.
+--extra-index-url https://download.pytorch.org/whl/cu118
+pip==25.3
+setuptools==75.8.0
+wheel==0.45.1
+numpy==1.26.4
+torch==2.2.2+cu118
+torchvision==0.17.2+cu118
+torchaudio==2.2.2+cu118
+triton==2.2.0
+conda-pack==0.8.1

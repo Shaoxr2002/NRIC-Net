@@ -1,0 +1,59 @@
+# NRIC-Net reproducible Linux environment
+# Target: Linux x86_64, Python 3.10/3.11, NVIDIA CUDA Toolkit 11.8,
+#         preinstalled PyTorch 2.2.2 with the official CUDA 11.8 runtime.
+# Install Python packages with:
+#   python -m pip install -r requirements-linux.txt
+# Then build the bundled CUDA extension with:
+#   python -m pip install --force-reinstall --no-build-isolation --no-deps ./kernels/selective_scan
+# For a fresh environment, prefer: bash install_nric_linux.sh
+
+# Official PyTorch CUDA 11.8 wheel index. PyPI remains the primary index for
+# non-PyTorch packages; the explicit +cu118 pins prevent selecting CPU wheels.
+--extra-index-url https://download.pytorch.org/whl/cu118
+
+# PyTorch is already installed on the target system and is deliberately not
+# reinstalled by this requirements file. Its base version must be 2.2.2 and
+# `torch.version.cuda` must report 11.8. For a completely fresh pip environment,
+# install this commented torch pin first, then install this requirements file.
+# torch==2.2.2+cu118 ; platform_system == "Linux" and platform_machine == "x86_64"
+
+# PyTorch 2.2.2 companion stack.
+# torchvision==0.17.2+cu118 ; platform_system == "Linux" and platform_machine == "x86_64"
+# torchaudio==2.2.2+cu118 ; platform_system == "Linux" and platform_machine == "x86_64"
+# triton==2.2.0 ; platform_system == "Linux" and platform_machine == "x86_64"
+
+# Numerical, image and data processing. NumPy remains on the mature 1.26 ABI
+# because ChangeMamba, timm 0.4.x and the locally compiled CUDA extension are
+# more reproducible on NumPy 1.x than on NumPy 2.x.
+numpy==1.26.4
+scipy==1.13.1
+pandas==2.2.3
+opencv-python-headless==4.10.0.84
+Pillow==11.1.0
+PyYAML==6.0.2
+imageio==2.37.0
+tqdm==4.67.1
+
+# VMamba/ChangeMamba model dependencies. timm remains at the upstream
+# ChangeMamba version because vmamba.py uses the legacy timm.models.layers API.
+timm==0.4.12
+einops==0.8.0
+fvcore==0.1.5.post20221221
+yacs==0.1.8
+packaging==24.2
+fire==0.7.0
+
+# Upstream utilities retained in the repository.
+chardet==5.2.0
+termcolor==2.5.0
+submitit==1.5.2
+tensorboardX==2.6.2.2
+seaborn==0.13.2
+matplotlib==3.9.2
+
+# CUDA extension build and contract tests. Do not add external mamba-ssm or
+# causal-conv1d: this repository builds its own selective_scan CUDA modules.
+setuptools==75.8.0
+wheel==0.45.1
+ninja==1.11.1.3
+pytest==8.3.4

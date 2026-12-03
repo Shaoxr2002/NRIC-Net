@@ -1,0 +1,3 @@
+# NRIC-Net: use the single locked Linux dependency list.
+# Bootstrap torch/CUDA companions separately as documented in README.md.
+-r requirements-linux.txt
