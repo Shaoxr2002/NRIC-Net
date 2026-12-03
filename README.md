@@ -43,7 +43,7 @@ Download the **VMamba-Tiny ImageNet encoder** listed in the [ChangeMamba weight 
 CUDA_VISIBLE_DEVICES=0 bash project_python.sh changedetection/script/train_nric.py \
   --cfg changedetection/configs/vssm1/building_bda_xbd_nric.yaml \
   --encoder_pretrained_path pretrained_weight/vssm_tiny_0230_ckpt_epoch_262.pth \
-  --model_param_path outputs/train --run_name nric_a0 --seed 42
+  --model_param_path outputs/train --run_name nric_a0
 ```
 
 [A0](changedetection/configs/vssm1/building_bda_xbd_nric.yaml) is the full model: 512 × 512 paired crops, batch size 1, 100,000 sampled iterations, AdamW, fixed learning rate 0.0001 and weight decay 0.005. Both training and inference use a candidate probability threshold of **0.0025**. The threshold determines where region interactions are computed; it does not threshold the final damage classes. Training evaluates full scenes from the supplied test split at configured milestones and saves `best_model.pth` by Score. To resume a matching interrupted run:
@@ -51,7 +51,7 @@ CUDA_VISIBLE_DEVICES=0 bash project_python.sh changedetection/script/train_nric.
 ```bash
 CUDA_VISIBLE_DEVICES=0 bash project_python.sh changedetection/script/train_nric.py \
   --cfg changedetection/configs/vssm1/building_bda_xbd_nric.yaml \
-  --resume_training_path outputs/train/nric_a0/last.pth --seed 42
+  --resume_training_path outputs/train/nric_a0/last.pth
 ```
 
 ## 4. Evaluate a trained model

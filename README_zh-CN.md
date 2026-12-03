@@ -45,7 +45,7 @@ wc -l data/xBD/train_set.txt data/xBD/test_set.txt
 CUDA_VISIBLE_DEVICES=0 bash project_python.sh changedetection/script/train_nric.py \
   --cfg changedetection/configs/vssm1/building_bda_xbd_nric.yaml \
   --encoder_pretrained_path pretrained_weight/vssm_tiny_0230_ckpt_epoch_262.pth \
-  --model_param_path outputs/train --run_name nric_a0 --seed 42
+  --model_param_path outputs/train --run_name nric_a0
 ```
 
 默认读取 `data/xBD`。若保留了已有的 `xBD_mamba` 目录，可在训练命令末尾增加这四个参数，将 `/path/to/xBD_mamba` 换成自己的实际路径：
@@ -64,7 +64,7 @@ A0 配置为 512 × 512 裁剪、batch size 1、100,000 次采样迭代；优化
 ```bash
 CUDA_VISIBLE_DEVICES=0 bash project_python.sh changedetection/script/train_nric.py \
   --cfg changedetection/configs/vssm1/building_bda_xbd_nric.yaml \
-  --resume_training_path outputs/train/nric_a0/last.pth --seed 42
+  --resume_training_path outputs/train/nric_a0/last.pth
 ```
 
 **独立测试。** 这里需要的是完整 NRIC-Net 权重，不是训练初始化所用的 Tiny 编码器权重。每次评估使用新的或空的输出目录。
